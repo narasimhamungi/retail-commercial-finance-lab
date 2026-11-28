@@ -286,7 +286,7 @@ def readme_md(f: dict, ver: pd.DataFrame) -> str:
         rng = "-" if spec["low"] == spec["high"] else f"{fmtv(k, spec['low'])} to {fmtv(k, spec['high'])}"
         rows.append(f"| {k} | {fmtv(k, spec['value'])} | {rng} | {spec['basis']} |")
     table = "\n".join(rows)
-    return f"""# retail-commercial-finance-lab
+    return f"""# Mint Velvet: profit bridge and new-store appraisal
 
 Commercial finance analysis of Mint Velvet built on its filed accounts. It has two parts: a profit bridge from FY22 to FY25 that reconciles to reported profit before tax to the pound, and a new-store appraisal model. Each part comes with a live-formula Excel workbook that is recalculated in CI and must match the Python engine.
 
@@ -294,12 +294,15 @@ Commercial finance analysis of Mint Velvet built on its filed accounts. It has t
 
 | Deliverable | File |
 |---|---|
+| One-page overview | [`docs/overview.pdf`](docs/overview.pdf) |
 | Two-page review: FY22-FY25 performance and a 1,700 sq ft store appraisal | [`outputs/performance_review.pdf`](outputs/performance_review.pdf) |
 | Profit bridges (function and nature views), ratios and the full source ledger, in live formulas | [`outputs/bridge.xlsx`](outputs/bridge.xlsx) |
 | Store appraisal: Inputs, Payroll, Store P&L, Returns, Sensitivity | [`outputs/store_model.xlsx`](outputs/store_model.xlsx) |
 | Findings with page references | [`docs/findings.md`](docs/findings.md) |
 | Every figure with its PDF page and verification status | [`docs/source_registry.md`](docs/source_registry.md) |
 | Restatements, internal inconsistencies, press cross-check | [`docs/discrepancies.md`](docs/discrepancies.md) |
+
+[![One-page overview](docs/overview.png)](docs/overview.pdf)
 
 ## Key findings
 
@@ -347,6 +350,7 @@ sudo apt-get install tesseract-ocr poppler-utils libreoffice-calc   # or the pla
 pip install -e ".[dev]"
 make all     # verify the ledger against the PDFs, build workbooks, charts, docs and the PDF
 make test
+python scripts/build_overview.py   # the one-page overview in docs/
 ```
 
 To appraise a real site, edit [`config/assumptions.yaml`](config/assumptions.yaml) (or the blue cells in the workbook's Inputs sheet) with the heads-of-terms rent, the VOA rateable value, the fit-out quote and the staffing plan, then rerun `make all`.
